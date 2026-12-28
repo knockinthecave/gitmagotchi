@@ -21,7 +21,7 @@ jobs:
       - name: Render pet
         env:
           GITMAGOTCHI_PAT: ${{ secrets.GITMAGOTCHI_PAT }}
-          BIRTH_DATE: "2026-01-01"
+          BIRTH_DATE: "2023-03-10"
           PET_TZ: Asia/Seoul
           PET_LANGUAGE: "Python"  # empty: detect from your commits
         run: python3 -m gitmagotchi --output pet.svg
