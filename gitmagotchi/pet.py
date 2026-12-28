@@ -46,7 +46,7 @@ class Pet:
     happiness: int  # 0..100
     age: int
     streak: int
-    species: str = "slime"
+    species: str = "basic"
     language: str | None = None
 
 
@@ -55,7 +55,7 @@ def species_of(language):
     return next(
         (key for key, info in SPECIES.items()
          if wanted in (name.casefold() for name in info["languages"])),
-        "slime",
+        "basic",
     )
 
 

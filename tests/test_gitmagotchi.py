@@ -74,13 +74,13 @@ class LanguageTest(unittest.TestCase):
         self.assertIsNone(github.main_language(language_data()))
 
     def test_species_follows_language(self):
-        self.assertEqual(rules.species_of("Python"), "snake")
-        for language, species in [("Go", "gopher"), ("Java", "cup"), ("Kotlin", "bear"),
-                                  ("Dockerfile", "whale"), ("PHP", "elephant")]:
+        self.assertEqual(rules.species_of("Python"), "sprout")
+        for language, species in [("Go", "propeller"), ("Java", "coffee"), ("Kotlin", "crown"),
+                                  ("Dockerfile", "box"), ("PHP", "party")]:
             self.assertEqual(rules.species_of(language), species)
-        self.assertEqual(rules.species_of("shell"), "penguin")
-        self.assertEqual(rules.species_of("COBOL"), "slime")
-        self.assertEqual(rules.species_of(None), "slime")
+        self.assertEqual(rules.species_of("shell"), "headphones")
+        self.assertEqual(rules.species_of("COBOL"), "basic")
+        self.assertEqual(rules.species_of(None), "basic")
 
 
 class RenderTest(unittest.TestCase):
@@ -93,8 +93,10 @@ class RenderTest(unittest.TestCase):
                     xml.dom.minidom.parseString(card.render(pet))
 
     def test_sprites_are_fourteen_by_twelve(self):
-        for rows in [species.EGG, *(info["rows"] for info in species.SPECIES.values())]:
+        for rows in [species.EGG, species.HAMSTER]:
             self.assertEqual([len(row) for row in rows], [14] * 12)
+        for info in species.SPECIES.values():
+            self.assertIn([len(row) for row in info["hat"]], ([], [6] * 3))
 
 
 if __name__ == "__main__":

@@ -1,6 +1,6 @@
 """Pixel art of the pet as SVG shapes."""
 
-from .species import EGG, LANGUAGE_BODY, SPECIES
+from .species import EGG, EYES, HAMSTER, LANGUAGE_BODY, MOUTH, SPECIES
 
 
 PIXEL = 10
@@ -33,9 +33,8 @@ def face(mood, eyes, mouth):
                       cell(x, y + 1, INK, 0.5, 0.5), cell(x + 1.5, y + 1, INK, 0.5, 0.5)]
         else:
             parts += [cell(x + 0.5, y, INK, 1, 1.5), cell(x + 0.5, y, "#fff", 0.5, 0.5)]
-    if mouth is None:
-        pass
-    elif mood == "happy":
+    parts.append(cell(6.5, mouth - 0.75, "#ff7b72", 1, 0.5))  # nose
+    if mood == "happy":
         parts += [cell(6, mouth, INK, 2, 1), cell(6.5, mouth + 0.5, "#ff7b72", 1, 0.5)]
     elif mood == "normal":
         parts.append(cell(6, mouth, INK, 2, 0.5))
@@ -45,9 +44,9 @@ def face(mood, eyes, mouth):
     return "".join(parts)
 
 
-def pixels(rows, colors):
+def pixels(rows, colors, left=0, top=-1):
     return "".join(
-        cell(x, y, colors[char])
+        cell(x + left, y + top, colors[char])
         for y, row in enumerate(rows)
         for x, char in enumerate(row)
         if char != "."
@@ -57,12 +56,13 @@ def pixels(rows, colors):
 def sprite(species, stage, mood, language=None):
     info = SPECIES[species]
     body = LANGUAGE_BODY.get((language or "").casefold(), info["body"])
-    colors = {"#": INK, "x": INK, "w": "#fff8e7", "r": "#f85149",
+    colors = {"#": INK, "x": INK, "w": "#fff8e7", "p": "#ffa8b8",
               "o": MOOD_COLORS.get(mood, body),
-              "a": MOOD_COLORS.get(mood, info["accent"])}
+              "1": info["hat_colors"][0], "2": info["hat_colors"][1]}
     if stage == "egg":
         return pixels(EGG, colors)
-    art = pixels(info["rows"], colors) + face(mood, info["eyes"], info["mouth"])
+    art = (pixels(HAMSTER, colors) + face(mood, EYES, MOUTH)
+           + pixels(info["hat"], colors, left=4, top=-1))
     scale = SCALES[stage]
     # scale around the bottom center so the pet stays on the ground
     return (f'<g transform="translate({7 * PIXEL * (1 - scale):g} '

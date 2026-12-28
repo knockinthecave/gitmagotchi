@@ -16,24 +16,24 @@ GitHub 활동을 먹고 자라는 펫. GitHub Actions가 3시간마다 `pet.svg`
 - 행복 게이지: 최근 7일 중 활동한 날 × 20%
 - XP는 `BIRTH_DATE` 이후의 활동만 셉니다.
 
-## 동물
+## 햄스터
 
-최근 1년 커밋이 가장 많은 저장소 언어로 정해집니다. 커밋이 없으면 내 저장소에 가장 많은 언어를 씁니다.
+펫은 모두 햄스터이고, 주언어에 따라 털색과 머리 위 소품이 달라집니다. 주언어는 최근 1년 커밋이 가장 많은 저장소 언어이고, 커밋이 없으면 내 저장소에 가장 많은 언어를 씁니다.
 
-| 주언어 | 동물 |
+| 주언어 | 햄스터 |
 |---|---|
-| JavaScript, TypeScript, Vue, Svelte | 고양이 |
-| Python, Jupyter Notebook | 뱀 |
-| Java, Scala, Groovy | 커피잔 |
-| Kotlin | 곰 |
-| Go, HCL | 고퍼 |
-| Rust | 게 |
-| C, C++, C#, Assembly | 거북이 |
-| Swift, Dart, Objective-C | 새 |
-| Shell, PowerShell, Makefile, Nix | 펭귄 |
-| Dockerfile | 고래 |
-| PHP | 코끼리 |
-| 그 외 | 슬라임 |
+| JavaScript, TypeScript, Vue, Svelte | 리본 |
+| Python, Jupyter Notebook | 새싹 |
+| Kotlin | 왕관 |
+| Go, HCL | 프로펠러 |
+| Rust | 톱니 |
+| C, C++, C#, Assembly | 안전모 |
+| Swift, Dart, Objective-C | 깃털 |
+| Shell, PowerShell, Makefile, Nix | 헤드폰 |
+| Java, Scala, Groovy | 커피 |
+| Dockerfile | 상자 |
+| PHP | 고깔 |
+| 그 외 | 꼬마 |
 
 직접 고르려면 워크플로의 `PET_LANGUAGE`에 언어 이름(예: `Go`)을 적습니다. `read:user` 토큰으로는 비공개 저장소의 언어가 반영되지 않습니다.
 
@@ -66,7 +66,7 @@ GitHub 활동을 먹고 자라는 펫. GitHub Actions가 3시간마다 `pet.svg`
 | `__main__.py` | 실행 진입점, 환경 변수 읽기 |
 | `github.py` | GitHub API 호출 |
 | `pet.py` | XP, 성장, 기분 규칙 |
-| `species.py` | 언어별 동물, 도트 그림, 색 |
+| `species.py` | 햄스터 도트 그림, 언어별 색과 소품 |
 | `sprite.py` | 펫 그리기 |
 | `card.py` | 카드 그리기 |
 | `demo.py` | 토큰 없이 보는 샘플 |
