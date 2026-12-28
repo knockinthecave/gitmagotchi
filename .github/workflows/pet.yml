@@ -1,0 +1,38 @@
+name: Feed GitMagotchi
+
+on:
+  schedule:
+    - cron: "17 */3 * * *"  # every 3 hours
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: gitmagotchi
+  cancel-in-progress: false
+
+jobs:
+  update:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Render pet
+        env:
+          GITMAGOTCHI_PAT: ${{ secrets.GITMAGOTCHI_PAT }}
+          BIRTH_DATE: "2026-12-28"
+          PET_TZ: Asia/Seoul
+          PET_LANGUAGE: ""  # empty: detect from your commits
+        run: python3 -m gitmagotchi --output pet.svg
+
+      # Bot-authored commits don't count as your contributions,
+      # so the pet can't feed itself.
+      - name: Commit if changed
+        run: |
+          git add pet.svg
+          git diff --cached --quiet && exit 0
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git commit -m "chore: update pet"
+          git push
