@@ -37,14 +37,16 @@ GitHub 활동을 먹고 자라는 펫. GitHub Actions가 3시간마다 `pet.svg`
 
 직접 고르려면 워크플로의 `PET_LANGUAGE`에 언어 이름(예: `Go`)을 적습니다. `read:user` 토큰으로는 비공개 저장소의 언어가 반영되지 않습니다.
 
-## 설치
+## 내 프로필에 붙이기
 
-1. 이 폴더를 **공개** 저장소로 올립니다.
-2. [토큰을 발급](https://github.com/settings/tokens)합니다. classic 토큰에 `read:user` 권한만 주고 만료일을 설정하세요.
-3. 저장소 Settings → Secrets and variables → Actions에 `GITMAGOTCHI_PAT` 이름으로 등록합니다.
-4. `.github/workflows/pet.yml`의 `BIRTH_DATE`를 원하는 날짜로 바꿉니다.
-5. Actions 탭에서 **Feed GitMagotchi**를 한 번 실행합니다.
-6. 프로필 README(`<아이디>/<아이디>` 저장소)에 추가합니다.
+터미널 없이 GitHub 웹에서 할 수 있습니다.
+
+1. [**이 템플릿으로 저장소 만들기**](https://github.com/knockinthecave/gitmagotchi/generate)를 누릅니다. 이름은 `gitmagotchi`, 공개 범위는 **Public**으로 합니다. Fork는 예약 워크플로가 꺼진 채로 만들어지니 템플릿을 쓰세요.
+2. [토큰을 발급](https://github.com/settings/tokens/new)합니다. classic 토큰에 `read:user` 권한만 주고 만료일을 설정하세요.
+3. 만든 저장소의 Settings → Secrets and variables → Actions → **New repository secret**에서 이름 `GITMAGOTCHI_PAT`로 토큰을 등록합니다.
+4. `.github/workflows/pet.yml`의 `BIRTH_DATE`를 펫이 태어날 날짜(예: 오늘)로 바꿔 커밋합니다.
+5. Actions 탭 → **Feed GitMagotchi** → **Run workflow**를 누릅니다. 끝나면 저장소에 `pet.svg`가 생깁니다.
+6. 프로필 저장소(`<아이디>/<아이디>`, 없으면 Public으로 만들기)의 README에 아래 코드를 넣습니다. `<아이디>`는 본인 GitHub 아이디로 바꿉니다.
 
 ```markdown
 ![GitMagotchi](https://raw.githubusercontent.com/<아이디>/gitmagotchi/main/pet.svg)
